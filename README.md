@@ -12,14 +12,6 @@ Metta Gig replaces black‑box marketplace matching with proof‑carrying bids f
 - Our agents provide: (1) transparent, logic‑based matching (MeTTa proofs), (2) verifiable on‑chain credentials (Solana NFT), (3) open discovery and chat via Agentverse + ASI:One.
 - Result: lower costs, higher trust, and fair, auditable selection for both clients and workers.
 
-## 💡 Problem & Solution (Component View)
-
-- **Current Freelance Markets (Problem)**: Centralized platforms own credential data → silos and trust issues.
-  - **Solution**: Decentralized, permanent credentials. Skills minted as immutable Solana NFTs.
-- **Autonomous Agents (Problem)**: Agents lack verifiable, external sources of truth for decisions.
-  - **Solution**: MeTTa ↔ Solana bridge. Workers query MeTTa KG that references an on‑chain NFT URL.
-- **Project Goal**: Prove a complex, multi‑stack integration in < 42 hours using simple Python agents and no‑code/low‑code minting.
-  - **Solution**: A three‑layer architecture integrating ASI agents, MeTTa reasoning, and Solana credentials for job matching.
 
 ## 🧠 Architecture: The Three Layers of Truth
 
@@ -38,46 +30,24 @@ Metta Gig replaces black‑box marketplace matching with proof‑carrying bids f
 
 ## End‑to‑End Value Proposition
 
-### For Clients (Demand Side)
-- **Trust the match**: Every bid carries a MeTTa proof of the requested skill and a Solana credential you can audit.
-- **Lower cost of hiring**: Remove 20–40% marketplace fees; pay for verified capability, not platform rent.
-- **Faster sourcing**: Broadcast once; qualified agents self‑select and return proof‑backed bids in real‑time.
-
-### For Workers (Supply Side)
-- **Own your reputation**: Skills are expressed in a portable MeTTa KG and anchored to your on‑chain credential.
-- **Bid with proof**: Stand out instantly with machine‑verifiable evidence; no gatekeepers throttling visibility.
-- **Cross‑ecosystem reach**: Discoverable via Agentverse and consumable from any ASI:One interface.
-
-### For Ecosystem/Enterprises
-- **Composable primitives**: Open protocols (uAgents, Chat, MeTTa) enable pluggable compliance, escrow, and reputation.
-- **Auditability by design**: Transparent, queryable reasoning replaces black‑box scoring; simplifies governance and risk.
-
-### Before → After (Outcomes)
-- Before: opaque ranking, platform take‑rates, unverifiable CVs.
-- After: proof‑carrying bids, near‑zero intermediation, verifiable skills and history.
+| User Persona | Real‑World Scenario | Quantifiable Impact |
+| :-- | :-- | :-- |
+| **🧑‍💼 Client (Hiring Manager)** | Types “I need python.” in ASI:One; receives proof‑carrying bids with MeTTa reasoning and Solana credential links. | **Time‑to‑first‑bid < 2 min**, 20–40% fee savings vs. marketplaces, audit‑ready selection trail. |
+| **👩‍💻 Worker (Freelancer)** | Publishes skills in MeTTa; responds only when query proves capability; includes on‑chain NFT credential. | **Higher win‑rate** from verified bids, 0% platform take on escrow, portable, reusable credentials. |
+| **🏢 Marketplace/Enterprise** | Integrates uAgents + MeTTa; enables internal talent markets with verifiable proofs. | **Fewer disputes** (proofs), compliance‑friendly audit logs, faster internal matching cycles. |
+| **🔐 Compliance/Security** | Needs transparent decision trails for audits. | **End‑to‑end traceability**: formal MeTTa proofs + immutable Solana links per bid. |
+| **🧩 Developer/Ecosystem** | Extends agents, adds escrow, reputation, or payments. | **Composable stack** (uAgents, Chat, MeTTa, Solana); rapid verticalization, low integration cost. |
 
 ## Quickstart
 
-1. Create venv and install deps
+1) Python deps
 ```
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-2. Configure environment
-```
-# copy example file (rename to .env if you prefer)
-cp ENV.EXAMPLE .env
-# edit .env as needed
-```
-
-3. Install Python deps
-```
-pip install -r requirements.txt
-```
-
-4. (Optional) Mint on‑chain credentials (Solana devnet)
+2) (Optional) Mint Solana credentials (devnet)
 ```
 # Requires Node >= 18
 npm i @solana/web3.js @metaplex-foundation/js tweetnacl bs58
@@ -88,110 +58,26 @@ export ALICE_NFT_LINK="https://solscan.io/token/…?cluster=devnet"
 export BOB_NFT_LINK="https://solscan.io/token/…?cluster=devnet"
 ```
 
-5. Run Worker (Alice)
+3) Run Worker (Alice)
 ```
 export WORKER_NAME=Alice
 export WORKER_AGENT_ID=alice_agent_address
 python worker_agent.py
 ```
 
-6. Run Client
+4) Run Client
 ```
 python client_agent.py
 ```
 
-7. In ASI:One, open the Client agent via Chat Protocol and type:
-```
-I need a Python developer
-```
-You should see a bid from Alice with a MeTTa proof.
-
-## ⚙️ How to Run the Demo (Step‑by‑Step)
-
-Prereqs: Python 3.11+, Node 18+ (if using the bundled Node minter), Solana CLI optional for wallet management.
-
-### Phase 1: Setup
-```
-git clone <this-repo>
-cd metta-gig
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-Solana credential injection (optional if you use the provided links):
-- The workers already include on‑chain links. To override, set:
-```
-export ALICE_NFT_LINK="https://solscan.io/token/<ALICE_MINT>?cluster=devnet"
-export BOB_NFT_LINK="https://solscan.io/token/<BOB_MINT>?cluster=devnet"
-```
-
-### Phase 2: Execution
-- Open three terminals and run:
-
-Terminal 1 (Client)
-```
-python client_agent.py
-```
-
-Terminal 2 (Worker: Alice — Python)
-```
-export WORKER_NAME=Alice
-export WORKER_AGENT_ID=alice_agent_address
-python worker_agent.py
-```
-
-Terminal 3 (Worker: Bob — Solidity)
-```
-export WORKER_NAME=Bob
-export WORKER_AGENT_ID=bob_agent_address
-python worker_agent_bob.py
-```
-
-Then in ASI:One (Client chat):
-- Type `hi` → see the welcome and instructions
-- Type `I need python.` → Alice returns a bid with 🧠 MeTTa proof + 🔗 Solana link
-- Type `I need solidity.` → Bob returns a bid with 🧠 MeTTa proof + 🔗 Solana link
+In ASI:One, open the Client agent via Chat Protocol and type: `I need a Python developer`.
 
 ## Files
-- `models.py`: shared `JobRequest`, `Bid` models
-- `worker_agent.py`: MeTTa-powered worker that proves skills and bids
-- `client_agent.py`: ASI:One chat-enabled client that broadcasts/sends job requests and prints bids
-- `worker_agent_bob.py`: second worker with different skill to demonstrate differential reasoning
-- `mint_nfts.mjs`: Node minter for Solana devnet NFTs used as on‑chain credentials
-
-## Two-Worker “Slam Dunk” Demo
-
-Run two workers to prove differential reasoning:
-
-- Terminal A (Alice: Python/Web-Scraping):
-```
-export WORKER_NAME=Alice
-export WORKER_AGENT_ID=alice_agent_address
-export WORKER_PORT=8011
-python worker_agent.py
-```
-
-- Terminal B (Bob: Solidity only):
-```
-export WORKER_NAME=Bob
-export WORKER_AGENT_ID=bob_agent_address
-export WORKER_PORT=8012
-python worker_agent_bob.py
-```
-
-- Terminal C (Client):
-```
-python client_agent.py
-```
-
-In ASI:One, message the client: `I need a Python developer`.
-
-Expected:
-- Alice logs “MeTTa query SUCCESS!” and the client chat shows a bid from Alice including:
-  - 🧠 MeTTa proof
-  - 🔗 On‑Chain Proof (Solana) link
-- Bob logs “MeTTa query FAILED. Not bidding.” and stays silent for Python, but bids for Solidity.
+- `models.py` — shared `JobRequest`, `Bid`
+- `worker_agent.py` — MeTTa‑powered worker (Alice)
+- `worker_agent_bob.py` — MeTTa‑powered worker (Bob)
+- `client_agent.py` — ASI:One chat client/broadcaster
+- `mint_nfts.mjs` — Solana devnet NFT minter (optional)
 
 ## Environment variables
 See `ENV.EXAMPLE`. Key settings:
