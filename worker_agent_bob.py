@@ -54,6 +54,12 @@ BOB_METTA_KG = (
     f"(Expertise \"{WORKER_ADDRESS_ID}\" \"{WORKER_SKILL}\" {WORKER_SKILL_RATING})\n"
 )
 
+# On-chain credential (Solana NFT) link for Bob
+BOB_ONCHAIN_LINK = os.getenv(
+    "BOB_NFT_LINK",
+    "https://solscan.io/token/BZWgHztuSL2xNqUn7itCH49SDmtDS9dru5YDR7XnPTeF?cluster=devnet",
+)
+
 
 def init_metta_with_kg(kg_str: str):
     if MeTTa is None:
@@ -87,7 +93,12 @@ async def on_job_request(ctx: Context, sender: str, msg: JobRequest):
 
     if matched:
         proof = f"(Skill \"{WORKER_ADDRESS_ID}\" \"{msg.required_skill}\") is True"
-        bid = Bid(worker_address=WORKER_ADDRESS_ID, price=DEFAULT_BID_PRICE, metta_proof=proof)
+        bid = Bid(
+            worker_address=WORKER_ADDRESS_ID,
+            price=DEFAULT_BID_PRICE,
+            metta_proof=proof,
+            onchain_credential=BOB_ONCHAIN_LINK,
+        )
         ctx.logger.info("MeTTa query SUCCESS! Sending bid.")
         await ctx.send(sender, bid)
     else:

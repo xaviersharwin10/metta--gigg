@@ -50,13 +50,23 @@ client_protocol = Protocol("TransparentMatchmakerClient")
 
 @client_protocol.on_message(model=Bid)
 async def on_bid(ctx: Context, sender: str, msg: Bid):
-    ctx.logger.info(f"Got a bid from {msg.worker_address} for {msg.price}! Proof: {msg.metta_proof}")
+    ctx.logger.info(
+        f"Got a bid from {msg.worker_address} for {msg.price}! Proof: {msg.metta_proof} | On-chain: {msg.onchain_credential}"
+    )
     # If coming via ASI:One chat session, mirror to chat user (if stored)
     last_user = ctx.storage.get(str(ctx.session))
     if last_user:
-        await ctx.send(last_user, create_text_chat(
-            f"GOT A BID: {msg.worker_address} bids {msg.price}. Proof: {msg.metta_proof}"
-        ))
+        response = (
+            f"\n🏆 **VERIFIED BID RECEIVED!** 🏆\n\n"
+            f"---\n\n"
+            f"**👤 Worker:** {msg.worker_address}\n\n"
+            f"**💰 Price:** **{msg.price} USDC**\n\n"
+            f"**✅ Verification Layers:**\n\n"
+            f"🧠 **Logical Proof (MeTTa):**\n\n``{msg.metta_proof}``\n\n"
+            f"🔗 **On-Chain Proof (Solana NFT):**\n\n[**View Credential on Solscan** ↗]({msg.onchain_credential})\n\n"
+            f"---\n"
+        )
+        await ctx.send(last_user, create_text_chat(response))
 
 
 client_agent = Agent(
@@ -87,6 +97,17 @@ async def handle_chat(ctx: Context, sender: str, msg: ChatMessage):
 
         if isinstance(item, TextContent):
             text = item.text.strip()
+            low = text.lower()
+
+            # Beautified greeting/help
+            if low in {"hi", "hello", "help", "hey"}:
+                welcome = (
+                    "👋 Welcome to the **Metta Gig Agent**! I connect you to verified developers.\n\n"
+                    "To get started, please request: **Python** or **Solidity**.\n"
+                    "Example: `I need a Python developer`"
+                )
+                await ctx.send(sender, create_text_chat(welcome))
+                continue
             # naive parse for skill: pick last word if pattern matches, else default
             skill = parse_skill(text)
             title = f"Job: {skill} needed"
@@ -110,7 +131,12 @@ async def handle_chat(ctx: Context, sender: str, msg: ChatMessage):
                 except Exception as e:
                     ctx.logger.warning(f"Direct send to {addr} failed: {e}")
 
-            await ctx.send(sender, create_text_chat(f"Broadcasted job '{title}'. Waiting for bids..."))
+            await ctx.send(
+                sender,
+                create_text_chat(
+                    f"🔍 Job Request initiated for skill: **{skill}**. Broadcasting across the Agentverse..."
+                ),
+            )
 
 
 @chat_proto.on_message(ChatAcknowledgement)

@@ -44,6 +44,12 @@ DEFAULT_BID_PRICE = float(os.getenv("ALICE_DEFAULT_BID_PRICE", os.getenv("DEFAUL
 WORKER_AGENT_SEED = os.getenv("ALICE_AGENT_SEED", os.getenv("WORKER_AGENT_SEED", "alice-worker-seed-phrase"))
 WORKER_PORT = int(os.getenv("ALICE_PORT", os.getenv("WORKER_PORT", "8011")))
 
+# On-chain credential (Solana NFT) link for Alice
+ALICE_ONCHAIN_LINK = os.getenv(
+    "ALICE_NFT_LINK",
+    "https://solscan.io/token/22WfR4255YhrYD7yNh4yuwUnTs5V7Ye996nevF5xmKkg?cluster=devnet",
+)
+
 # Hardcoded MeTTa Knowledge Graph for the worker (Alice has two skills)
 ALICE_METTA_KG = (
     "(: Skill (-> String String))\n"
@@ -88,7 +94,12 @@ async def on_job_request(ctx: Context, sender: str, msg: JobRequest):
 
     if matched:
         proof = f"(Skill \"{WORKER_ADDRESS_ID}\" \"{msg.required_skill}\") is True"
-        bid = Bid(worker_address=WORKER_ADDRESS_ID, price=DEFAULT_BID_PRICE, metta_proof=proof)
+        bid = Bid(
+            worker_address=WORKER_ADDRESS_ID,
+            price=DEFAULT_BID_PRICE,
+            metta_proof=proof,
+            onchain_credential=ALICE_ONCHAIN_LINK,
+        )
         ctx.logger.info("MeTTa query SUCCESS! Sending bid.")
         await ctx.send(sender, bid)
     else:
