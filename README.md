@@ -7,11 +7,20 @@ Transparent Matchmaker: a decentralized skill market with verifiable matching us
 
 Metta Gig replaces black‑box marketplace matching with proof‑carrying bids from autonomous agents. Clients broadcast jobs; workers respond only when their MeTTa Knowledge Graph can prove the required skill, and include an on‑chain credential (Solana NFT) link for auditable verification.
 
-## Problem → Solution (Value Proposition)
+## Problem → Solution
 - High fees and opaque matching plague centralized gig platforms.
 - Our agents provide: (1) transparent, logic‑based matching (MeTTa proofs), (2) verifiable on‑chain credentials (Solana NFT), (3) open discovery and chat via Agentverse + ASI:One.
 - Result: lower costs, higher trust, and fair, auditable selection for both clients and workers.
 
+## End‑to‑End Value Proposition
+
+| User Persona | Real‑World Scenario | Quantifiable Impact |
+| :-- | :-- | :-- |
+| **🧑‍💼 Client (Hiring Manager)** | Types “I need python.” in ASI:One; receives proof‑carrying bids with MeTTa reasoning and Solana credential links. | **Time‑to‑first‑bid < 2 min**, 20–40% fee savings vs. marketplaces, audit‑ready selection trail. |
+| **👩‍💻 Worker (Freelancer)** | Publishes skills in MeTTa; responds only when query proves capability; includes on‑chain NFT credential. | **Higher win‑rate** from verified bids, 0% platform take on escrow, portable, reusable credentials. |
+| **🏢 Marketplace/Enterprise** | Integrates uAgents + MeTTa; enables internal talent markets with verifiable proofs. | **Fewer disputes** (proofs), compliance‑friendly audit logs, faster internal matching cycles. |
+| **🔐 Compliance/Security** | Needs transparent decision trails for audits. | **End‑to‑end traceability**: formal MeTTa proofs + immutable Solana links per bid. |
+| **🧩 Developer/Ecosystem** | Extends agents, adds escrow, reputation, or payments. | **Composable stack** (uAgents, Chat, MeTTa, Solana); rapid verticalization, low integration cost. |
 
 ## 🧠 Architecture: The Three Layers of Truth
 
@@ -27,16 +36,42 @@ Metta Gig replaces black‑box marketplace matching with proof‑carrying bids f
 - **Layer 3: Truth (Solana Blockchain)**
   - Role: Immutable, public source of skill data
   - Mechanism: Worker’s MeTTa assertions are anchored to a public Solana NFT carrying attributes like `{ "skill": "Python", "level": 5 }`. The Solscan URL (Golden Link) is included in the `Bid`.
+ 
+```mermaid
+ sequenceDiagram
+    participant U as User (ASI:One Chat)
+    participant C as Client Agent
+    participant A as Agentverse (Network)
+    participant W as Worker Agent (Alice)
+    participant M as MeTTa (Alice's Reasoning)
+    participant S as Solana (NFT Truth Layer)
 
-## End‑to‑End Value Proposition
+    U->>C: "I need a python developer"
+    activate C
+    C->>U: Acknowledgment ("🔍 Job Request initiated...")
+    C->>A: Broadcast JobRequest("Python")
+    deactivate C
 
-| User Persona | Real‑World Scenario | Quantifiable Impact |
-| :-- | :-- | :-- |
-| **🧑‍💼 Client (Hiring Manager)** | Types “I need python.” in ASI:One; receives proof‑carrying bids with MeTTa reasoning and Solana credential links. | **Time‑to‑first‑bid < 2 min**, 20–40% fee savings vs. marketplaces, audit‑ready selection trail. |
-| **👩‍💻 Worker (Freelancer)** | Publishes skills in MeTTa; responds only when query proves capability; includes on‑chain NFT credential. | **Higher win‑rate** from verified bids, 0% platform take on escrow, portable, reusable credentials. |
-| **🏢 Marketplace/Enterprise** | Integrates uAgents + MeTTa; enables internal talent markets with verifiable proofs. | **Fewer disputes** (proofs), compliance‑friendly audit logs, faster internal matching cycles. |
-| **🔐 Compliance/Security** | Needs transparent decision trails for audits. | **End‑to‑end traceability**: formal MeTTa proofs + immutable Solana links per bid. |
-| **🧩 Developer/Ecosystem** | Extends agents, adds escrow, reputation, or payments. | **Composable stack** (uAgents, Chat, MeTTa, Solana); rapid verticalization, low integration cost. |
+    A->>W: JobRequest("Python")
+    activate W
+    W->>M: Query("Has skill 'Python'?")
+    activate M
+    Note over M,S: Verification of permanent credential link
+    M->>S: Verify Solana minted NFT (8L...xyz)
+    activate S
+    S-->>M: NFT Data (skill: Python) is immutable
+    deactivate S
+    M-->>W: Logical Proof ("(Skill 'alice' 'Python') is True")
+    deactivate M
+    
+    W->>C: Bid(Price: 50.0, Proof: MeTTa, Link: Solana URL)
+    deactivate W
+    
+    activate C
+    C->>U: Display Verified Bid
+    deactivate C
+```
+
 
 ## Quickstart
 
@@ -120,5 +155,3 @@ See `ENV.EXAMPLE`. Key settings:
 - If broadcasting, set `BROADCAST_DIGEST` in the client using the digest printed by a worker at startup
 - Or set `WORKER_ADDRESSES` with direct addresses for immediate messaging
 - Replace placeholder metadata URIs in `mint_nfts.mjs` with your IPFS/Arweave JSON to show attributes on Solscan
-
-
