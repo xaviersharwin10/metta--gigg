@@ -90,9 +90,16 @@ async def handle_chat(ctx: Context, sender: str, msg: ChatMessage):
 
     for item in msg.content:
         if isinstance(item, StartSessionContent):
-            await ctx.send(sender, create_text_chat(
-                "Tell me your need, e.g., 'I need a Python developer'. I'll broadcast it."
-            ))
+            await ctx.send(
+                sender,
+                create_text_chat(
+                    (
+                        "👋 Welcome to the **Metta Gig Agent**! I connect you to verified developers.\n\n"
+                        "Ask for a skill to begin, e.g., **Python** or **Solidity**.\n"
+                        "Example: `I need a Python developer` — I’ll broadcast your request across the Agentverse."
+                    )
+                ),
+            )
             continue
 
         if isinstance(item, TextContent):
