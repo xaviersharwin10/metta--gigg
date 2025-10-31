@@ -16,11 +16,20 @@ Metta Gig replaces black‑box marketplace matching with proof‑carrying bids f
 
 | User Persona | Real‑World Scenario | Quantifiable Impact |
 | :-- | :-- | :-- |
-| **🧑‍💼 Client (Hiring Manager)** | Types “I need python.” in ASI:One; receives proof‑carrying bids with MeTTa reasoning and Solana credential links. | **Time‑to‑first‑bid < 2 min**, 20–40% fee savings vs. marketplaces, audit‑ready selection trail. |
+| **🧑‍💼 Client (Hiring Manager)** | Types "I need python." in ASI:One; receives proof‑carrying bids with MeTTa reasoning and Solana credential links. | **Time‑to‑first‑bid < 2 min**, 20–40% fee savings vs. marketplaces, audit‑ready selection trail. |
 | **👩‍💻 Worker (Freelancer)** | Publishes skills in MeTTa; responds only when query proves capability; includes on‑chain NFT credential. | **Higher win‑rate** from verified bids, 0% platform take on escrow, portable, reusable credentials. |
 | **🏢 Marketplace/Enterprise** | Integrates uAgents + MeTTa; enables internal talent markets with verifiable proofs. | **Fewer disputes** (proofs), compliance‑friendly audit logs, faster internal matching cycles. |
 | **🔐 Compliance/Security** | Needs transparent decision trails for audits. | **End‑to‑end traceability**: formal MeTTa proofs + immutable Solana links per bid. |
 | **🧩 Developer/Ecosystem** | Extends agents, adds escrow, reputation, or payments. | **Composable stack** (uAgents, Chat, MeTTa, Solana); rapid verticalization, low integration cost. |
+
+### Future Value Propositions (Roadmap)
+
+| User Persona | Future Capability | Strategic Impact |
+| :-- | :-- | :-- |
+| **🧑‍💼 Client** | **AI‑Powered Smart Matching:** Auto‑ranked workers by project completion rates, ratings, and skill proficiency. | **70% faster hiring**, 30–50% better candidate‑job fit, reduced time‑to‑productivity. |
+| **👩‍💻 Worker** | **Dynamic Reputation System:** On‑chain rating aggregation, project stats, and portable credentials. | **2x higher conversion**, trust‑based premium pricing, cross‑platform credential portability. |
+| **🏢 Enterprise** | **White‑Label Internal Marketplaces:** Custom rules, approval workflows, and B2B HR integrations. | **90% reduction in external recruitment costs**, internal talent optimization, seamless talent mobility. |
+| **🤝 Marketplaces** | **Multi‑Chain Credential Anchoring:** Ethereum, Cosmos, and Solana support with dispute resolution. | **Global reach**, blockchain‑agnostic adoption, automated arbitration with MeTTa proofs. |
 
 ## 🧠 Architecture: The Three Layers of Truth
 
@@ -155,3 +164,27 @@ See `ENV.EXAMPLE`. Key settings:
 - If broadcasting, set `BROADCAST_DIGEST` in the client using the digest printed by a worker at startup
 - Or set `WORKER_ADDRESSES` with direct addresses for immediate messaging
 - Replace placeholder metadata URIs in `mint_nfts.mjs` with your IPFS/Arweave JSON to show attributes on Solscan
+
+## Future Enhancements
+
+### Core Platform Features
+- **Smart Matching Algorithm:** AI-powered worker selection based on historical project data, completion rates, ratings, and skill proficiency scores
+- **Reputation System:** Cumulative on-chain ratings, project completion statistics, and client feedback aggregated from previous jobs
+- **Dynamic Pricing:** Automatic bid adjustments based on worker experience, demand, and market rates
+- **Escrow Integration:** Smart contract escrow for automatic payment on job completion with milestone tracking
+
+### Advanced MeTTa Reasoning
+- **Complex Skill Queries:** Support nested skill combinations, experience levels (junior/senior), and multi-dimensional expertise
+- **Semantic Understanding:** LLM-enhanced job description parsing for better skill extraction and matching
+- **Contextual Matching:** Consider project complexity, domain expertise, and temporal availability
+
+### Platform Expansion
+- **Enterprise Gateway:** White-label solution for internal talent marketplaces with custom rules and approval workflows
+- **Multi-Chain Support:** Expand credential anchoring beyond Solana to Ethereum, Cosmos, and other chains
+- **Mobile App:** Native iOS/Android interfaces for workers and clients
+- **B2B Integrations:** API for existing HR systems, job boards, and freelance platforms
+
+### Compliance & Security
+- **Audit Dashboard:** Real-time compliance monitoring with proof-of-matching trails
+- **Dispute Resolution:** On-chain arbitration mechanisms with MeTTa-verifiable evidence
+- **KYC/AML:** Optional identity verification layer for enterprise clients
